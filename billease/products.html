@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Products & Services - Billease</title>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/layouts.css">
+  <!-- Phosphor Icons -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="auth-logo">
+          <div class="auth-logo-icon">
+            <i class="ph ph-receipt"></i>
+          </div>
+          Billease
+        </div>
+      </div>
+      
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="nav-item">
+          <i class="ph ph-squares-four"></i> Dashboard
+        </a>
+        <a href="invoice.html" class="nav-item">
+          <i class="ph ph-file-plus"></i> Create Invoice
+        </a>
+        <a href="#" class="nav-item">
+          <i class="ph ph-users"></i> Customers
+        </a>
+        <a href="products.html" class="nav-item active">
+          <i class="ph ph-package"></i> Products/Services
+        </a>
+        <a href="#" class="nav-item">
+          <i class="ph ph-credit-card"></i> Payments
+        </a>
+        <a href="#" class="nav-item">
+          <i class="ph ph-chart-line-up"></i> Reports
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="#" class="nav-item">
+          <i class="ph ph-gear"></i> Settings
+        </a>
+        <a href="index.html" class="nav-item">
+          <i class="ph ph-sign-out"></i> Log Out
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <header class="page-header">
+        <div style="display: flex; align-items: center; gap: 1rem;">
+          <button class="btn btn-outline" id="menu-toggle" style="display: none;">
+            <i class="ph ph-list"></i>
+          </button>
+          <h1 class="page-title">Products & Services</h1>
+        </div>
+        <button class="btn btn-primary" onclick="document.getElementById('add-product-modal').style.display='flex'">
+          <i class="ph ph-plus"></i> Add Product
+        </button>
+      </header>
+
+      <!-- Products List -->
+      <div class="card">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-5);">
+          <div class="input-wrapper" style="max-width: 300px;">
+            <i class="ph ph-magnifying-glass input-icon"></i>
+            <input type="text" class="form-control" placeholder="Search catalog...">
+          </div>
+          <div style="display: flex; gap: var(--space-3);">
+            <button class="btn btn-outline text-sm">
+              <i class="ph ph-funnel"></i> Filter
+            </button>
+          </div>
+        </div>
+
+        <div class="table-wrapper">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Product Name / Description</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Tax</th>
+                <th style="text-align: right;">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <div style="font-weight: 500;">Web Design Services</div>
+                  <div class="text-xs text-muted">Includes wireframing and UI design</div>
+                </td>
+                <td><span class="status-badge" style="background: var(--color-surface-hover); color: var(--color-text);">Service</span></td>
+                <td style="font-weight: 500;">$1,200.00</td>
+                <td class="text-muted">10%</td>
+                <td style="text-align: right;">
+                  <button class="btn btn-icon text-muted" type="button" title="Edit"><i class="ph ph-pencil-simple"></i></button>
+                  <button class="btn btn-icon text-muted" type="button" title="Delete"><i class="ph ph-trash"></i></button>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div style="font-weight: 500;">Hosting Setup</div>
+                  <div class="text-xs text-muted">Annual hosting configuration</div>
+                </td>
+                <td><span class="status-badge" style="background: var(--color-surface-hover); color: var(--color-text);">Service</span></td>
+                <td style="font-weight: 500;">$150.00</td>
+                <td class="text-muted">10%</td>
+                <td style="text-align: right;">
+                  <button class="btn btn-icon text-muted" type="button" title="Edit"><i class="ph ph-pencil-simple"></i></button>
+                  <button class="btn btn-icon text-muted" type="button" title="Delete"><i class="ph ph-trash"></i></button>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div style="font-weight: 500;">SEO Optimization</div>
+                  <div class="text-xs text-muted">Monthly SEO package</div>
+                </td>
+                <td><span class="status-badge" style="background: var(--color-surface-hover); color: var(--color-text);">Service</span></td>
+                <td style="font-weight: 500;">$300.00</td>
+                <td class="text-muted">0%</td>
+                <td style="text-align: right;">
+                  <button class="btn btn-icon text-muted" type="button" title="Edit"><i class="ph ph-pencil-simple"></i></button>
+                  <button class="btn btn-icon text-muted" type="button" title="Delete"><i class="ph ph-trash"></i></button>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div style="font-weight: 500;">Premium UI Kit License</div>
+                  <div class="text-xs text-muted">One-time standard license</div>
+                </td>
+                <td><span class="status-badge" style="background: var(--color-surface-hover); color: var(--color-text);">Digital Product</span></td>
+                <td style="font-weight: 500;">$49.00</td>
+                <td class="text-muted">10%</td>
+                <td style="text-align: right;">
+                  <button class="btn btn-icon text-muted" type="button" title="Edit"><i class="ph ph-pencil-simple"></i></button>
+                  <button class="btn btn-icon text-muted" type="button" title="Delete"><i class="ph ph-trash"></i></button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Add Product Modal -->
+  <div id="add-product-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); align-items: center; justify-content: center; z-index: 1000;">
+    <div class="card" style="width: 90%; max-width: 500px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-5);">
+        <h3 style="margin: 0;">Add New Product</h3>
+        <button class="btn btn-outline" style="padding: 0.25rem 0.5rem; border-color: transparent;" onclick="document.getElementById('add-product-modal').style.display='none'">
+          <i class="ph ph-x"></i>
+        </button>
+      </div>
+      
+      <form>
+        <div class="form-group">
+          <label class="form-label">Name</label>
+          <input type="text" class="form-control no-icon" placeholder="e.g. Graphic Design Hour">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Description</label>
+          <textarea class="form-control no-icon" rows="2" placeholder="Brief details about the item"></textarea>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4);">
+          <div class="form-group">
+            <label class="form-label">Price ($)</label>
+            <input type="number" class="form-control no-icon" placeholder="0.00" step="0.01">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Tax Rate (%)</label>
+            <input type="number" class="form-control no-icon" value="10" min="0">
+          </div>
+        </div>
+        <div class="form-group mb-6">
+          <label class="form-label">Type</label>
+          <select class="form-control no-icon">
+            <option>Service</option>
+            <option>Physical Product</option>
+            <option>Digital Product</option>
+          </select>
+        </div>
+        
+        <div style="display: flex; justify-content: flex-end; gap: var(--space-3);">
+          <button type="button" class="btn btn-outline" onclick="document.getElementById('add-product-modal').style.display='none'">Cancel</button>
+          <button type="button" class="btn btn-primary" onclick="document.getElementById('add-product-modal').style.display='none'">Save Product</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

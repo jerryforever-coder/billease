@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Billease</title>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/layouts.css">
+  <!-- Phosphor Icons -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="auth-logo">
+          <div class="auth-logo-icon">
+            <i class="ph ph-receipt"></i>
+          </div>
+          Billease
+        </div>
+      </div>
+      
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="nav-item active">
+          <i class="ph ph-squares-four"></i> Dashboard
+        </a>
+        <a href="invoice.html" class="nav-item">
+          <i class="ph ph-file-plus"></i> Create Invoice
+        </a>
+        <a href="#" class="nav-item">
+          <i class="ph ph-users"></i> Customers
+        </a>
+        <a href="products.html" class="nav-item">
+          <i class="ph ph-package"></i> Products/Services
+        </a>
+        <a href="#" class="nav-item">
+          <i class="ph ph-credit-card"></i> Payments
+        </a>
+        <a href="#" class="nav-item">
+          <i class="ph ph-chart-line-up"></i> Reports
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="#" class="nav-item">
+          <i class="ph ph-gear"></i> Settings
+        </a>
+        <a href="index.html" class="nav-item">
+          <i class="ph ph-sign-out"></i> Log Out
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <header class="page-header">
+        <div style="display: flex; align-items: center; gap: 1rem;">
+          <button class="btn btn-outline" id="menu-toggle" style="display: none;">
+            <i class="ph ph-list"></i>
+          </button>
+          <div class="welcome-text">
+            <h1 class="page-title">Welcome back, Sarah 👋</h1>
+            <p class="text-muted" style="margin-top: 0.25rem; font-size: 0.875rem;">sarah@company.com &bull; Admin</p>
+          </div>
+        </div>
+        <div style="display: flex; gap: 0.75rem;">
+          <a href="invoice.html" class="btn btn-primary">
+            <i class="ph ph-plus"></i> Create Invoice
+          </a>
+        </div>
+      </header>
+
+      <!-- Quick Summary Cards -->
+      <section class="overview-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); margin-bottom: var(--space-6);">
+        <div class="card stat-card">
+          <div class="stat-label">Total Invoices</div>
+          <div class="stat-value">1,248</div>
+          <div class="stat-change text-muted">
+            All time
+          </div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-label">Pending Invoices</div>
+          <div class="stat-value">42</div>
+          <div class="stat-change negative">
+            <i class="ph ph-warning-circle"></i> $14,200.00 to collect
+          </div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-label">Paid Invoices (Month)</div>
+          <div class="stat-value">128</div>
+          <div class="stat-change positive">
+            <i class="ph ph-trend-up"></i> +8.2% from last month
+          </div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-label">Total Revenue (Month)</div>
+          <div class="stat-value">$124,500.00</div>
+          <div class="stat-change positive">
+            <i class="ph ph-trend-up"></i> +12.5% from last month
+          </div>
+        </div>
+      </section>
+
+      <!-- Quick Actions & Recent Activity -->
+      <div class="dashboard-panels" style="display: grid; grid-template-columns: 1fr 2fr; gap: var(--space-6);">
+        
+        <!-- Quick Actions -->
+        <div class="card" style="align-self: start;">
+          <h3 class="mb-4">Quick Actions</h3>
+          <div style="display: flex; flex-direction: column; gap: var(--space-3);">
+            <a href="invoice.html" class="btn btn-outline" style="justify-content: flex-start; padding-left: var(--space-4);">
+              <i class="ph ph-file-plus text-primary"></i> Create New Invoice
+            </a>
+            <a href="#" class="btn btn-outline" style="justify-content: flex-start; padding-left: var(--space-4);">
+              <i class="ph ph-user-plus text-primary"></i> Add Customer
+            </a>
+            <a href="products.html" class="btn btn-outline" style="justify-content: flex-start; padding-left: var(--space-4);">
+              <i class="ph ph-package text-primary"></i> Add Product / Service
+            </a>
+          </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="card">
+          <h3 class="mb-4">Recent Activity</h3>
+          
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-6);">
+            <!-- Recently Created -->
+            <div>
+              <h4 class="text-sm text-muted mb-4" style="text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600;">Recently Created Invoices</h4>
+              <div style="display: flex; flex-direction: column; gap: var(--space-4);">
+                <div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: var(--space-3); border-bottom: 1px solid var(--color-border);">
+                  <div>
+                    <div style="font-weight: 500; margin-bottom: 2px;">Acme Corp</div>
+                    <div class="text-xs text-muted">INV-2026-041 &bull; Today</div>
+                  </div>
+                  <div style="font-weight: 600;">$1,240.00</div>
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: var(--space-3); border-bottom: 1px solid var(--color-border);">
+                  <div>
+                    <div style="font-weight: 500; margin-bottom: 2px;">Soylent Corp</div>
+                    <div class="text-xs text-muted">INV-2026-042 &bull; Yesterday</div>
+                  </div>
+                  <div style="font-weight: 600;">$850.00</div>
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: var(--space-3); border-bottom: 1px solid var(--color-border);">
+                  <div>
+                    <div style="font-weight: 500; margin-bottom: 2px;">Massive Dynamic</div>
+                    <div class="text-xs text-muted">INV-2026-040 &bull; 2 days ago</div>
+                  </div>
+                  <div style="font-weight: 600;">$5,000.00</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Recent Payments -->
+            <div>
+              <h4 class="text-sm text-muted mb-4" style="text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600;">Recent Payments</h4>
+              <div style="display: flex; flex-direction: column; gap: var(--space-4);">
+                <div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: var(--space-3); border-bottom: 1px solid var(--color-border);">
+                  <div>
+                    <div style="font-weight: 500; margin-bottom: 2px;">Initech</div>
+                    <div class="text-xs text-muted">Bank Transfer &bull; Today</div>
+                  </div>
+                  <div style="color: var(--color-success); font-weight: 600;">+$3,400.00</div>
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: var(--space-3); border-bottom: 1px solid var(--color-border);">
+                  <div>
+                    <div style="font-weight: 500; margin-bottom: 2px;">Globex Inc</div>
+                    <div class="text-xs text-muted">Credit Card &bull; 2 days ago</div>
+                  </div>
+                  <div style="color: var(--color-success); font-weight: 600;">+$850.00</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <a href="#" class="btn btn-outline btn-full mt-5 text-center">View All Activity</a>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

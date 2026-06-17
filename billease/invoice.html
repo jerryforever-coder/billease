@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Invoice - Billease</title>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/layouts.css">
+  <!-- Phosphor Icons -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="auth-logo">
+          <div class="auth-logo-icon">
+            <i class="ph ph-receipt"></i>
+          </div>
+          Billease
+        </div>
+      </div>
+      
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="nav-item">
+          <i class="ph ph-squares-four"></i> Dashboard
+        </a>
+        <a href="invoice.html" class="nav-item active">
+          <i class="ph ph-file-plus"></i> Create Invoice
+        </a>
+        <a href="#" class="nav-item">
+          <i class="ph ph-users"></i> Customers
+        </a>
+        <a href="products.html" class="nav-item">
+          <i class="ph ph-package"></i> Products/Services
+        </a>
+        <a href="#" class="nav-item">
+          <i class="ph ph-credit-card"></i> Payments
+        </a>
+        <a href="#" class="nav-item">
+          <i class="ph ph-chart-line-up"></i> Reports
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="#" class="nav-item">
+          <i class="ph ph-gear"></i> Settings
+        </a>
+        <a href="index.html" class="nav-item">
+          <i class="ph ph-sign-out"></i> Log Out
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <header class="page-header">
+        <div style="display: flex; align-items: center; gap: 1rem;">
+          <button class="btn btn-outline" id="menu-toggle" style="display: none;">
+            <i class="ph ph-list"></i>
+          </button>
+          <h1 class="page-title">Create New Invoice</h1>
+        </div>
+        <div style="display: flex; gap: var(--space-3);">
+          <button class="btn btn-outline">
+            <i class="ph ph-floppy-disk"></i> Save Draft
+          </button>
+          <button class="btn btn-primary">
+            <i class="ph ph-paper-plane-right"></i> Send Invoice
+          </button>
+        </div>
+      </header>
+
+      <div class="invoice-grid">
+        <!-- Invoice Form Main -->
+        <div class="card">
+          <h3 class="mb-6">Invoice Details</h3>
+          
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4);">
+            <div class="form-group">
+              <label class="form-label">Billed To (Customer)</label>
+              <div style="display: flex; gap: var(--space-2);">
+                <div class="input-wrapper" style="flex: 1;">
+                  <i class="ph ph-magnifying-glass input-icon"></i>
+                  <input type="text" class="form-control" placeholder="Search customer or type new..." list="customer-list">
+                  <datalist id="customer-list">
+                    <option value="Acme Corp">
+                    <option value="Globex Inc">
+                    <option value="Soylent Corp">
+                  </datalist>
+                </div>
+                <button class="btn btn-outline" type="button" title="Add New Customer" style="padding: 0 0.75rem;">
+                  <i class="ph ph-user-plus"></i>
+                </button>
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label class="form-label">Invoice Number</label>
+              <input type="text" class="form-control no-icon" value="INV-2026-041" readonly style="background-color: var(--color-surface-hover);">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Date of Issue</label>
+              <input type="date" class="form-control no-icon" value="2026-05-04">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Due Date</label>
+              <input type="date" class="form-control no-icon" value="2026-05-18">
+            </div>
+          </div>
+
+          <div style="display: flex; justify-content: space-between; align-items: center;" class="mt-6 mb-4">
+            <h4 style="margin: 0;">Products in Cart</h4>
+            <button class="btn btn-outline text-sm" type="button" onclick="document.getElementById('product-modal').style.display='flex'">
+              <i class="ph ph-plus"></i> Add Product
+            </button>
+          </div>
+          <div class="table-wrapper">
+            <table class="table invoice-items-table">
+              <thead>
+                <tr>
+                  <th style="width: 50%;">Product / Service</th>
+                  <th style="width: 15%;">Qty</th>
+                  <th style="width: 15%;">Unit Price</th>
+                  <th style="width: 15%;">Total</th>
+                  <th style="width: 5%;"></th>
+                </tr>
+              </thead>
+              <tbody id="invoice-items">
+                <!-- Products will be added here. Example of an added product -->
+                <tr>
+                  <td>
+                    <div style="font-weight: 500;">Web Design Services</div>
+                    <div class="text-xs text-muted">Includes wireframing and UI design</div>
+                  </td>
+                  <td>
+                    <input type="number" class="form-control no-icon text-center" value="1" min="1" style="width: 70px; padding: 0.35rem;">
+                  </td>
+                  <td style="vertical-align: middle;">$1,200.00</td>
+                  <td style="vertical-align: middle; font-weight: 500;">$1,200.00</td>
+                  <td style="vertical-align: middle; text-align: center;">
+                    <button class="btn btn-outline" type="button" style="padding: 0.25rem 0.5rem; border-color: transparent;"><i class="ph ph-trash text-muted"></i></button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          
+          <div class="text-center mt-4 p-4" style="border: 1px dashed var(--color-border); border-radius: var(--radius-md); background: var(--color-surface-hover);">
+            <p class="text-muted mb-3">Add more products from your catalog</p>
+            <button class="btn btn-outline text-sm" type="button" onclick="document.getElementById('product-modal').style.display='flex'">
+              <i class="ph ph-magnifying-glass"></i> Browse Catalog
+            </button>
+          </div>
+        </div>
+
+        <!-- Invoice Summary Sidebar -->
+        <div class="card" style="align-self: start;">
+          <h3 class="mb-4">Summary</h3>
+          
+          <div class="invoice-summary">
+            <div class="summary-row">
+              <span class="text-muted">Subtotal</span>
+              <span>$1,350.00</span>
+            </div>
+            <div class="summary-row">
+              <span class="text-muted">Tax (10%)</span>
+              <span>$135.00</span>
+            </div>
+            <div class="summary-row">
+              <span class="text-muted">Discount</span>
+              <span>$0.00</span>
+            </div>
+            <div class="summary-row total">
+              <span>Total Amount</span>
+              <span style="color: var(--color-primary-dark);">$1,485.00</span>
+            </div>
+          </div>
+
+          <div class="mt-6">
+            <label class="form-label">Notes / Terms</label>
+            <textarea class="form-control no-icon" rows="3" placeholder="Thank you for your business. Please pay within 14 days."></textarea>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Product Selection Modal -->
+  <div id="product-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); align-items: center; justify-content: center; z-index: 1000;">
+    <div class="card" style="width: 90%; max-width: 600px; max-height: 80vh; overflow-y: auto;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-4);">
+        <h3 style="margin: 0;">Select Product</h3>
+        <button class="btn btn-outline" style="padding: 0.25rem 0.5rem; border-color: transparent;" onclick="document.getElementById('product-modal').style.display='none'">
+          <i class="ph ph-x"></i>
+        </button>
+      </div>
+      
+      <div class="input-wrapper mb-4">
+        <i class="ph ph-magnifying-glass input-icon"></i>
+        <input type="text" class="form-control" placeholder="Search products...">
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: var(--space-3);">
+        <!-- Product Item -->
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-md);">
+          <div>
+            <div style="font-weight: 500;">Web Design Services</div>
+            <div class="text-xs text-muted">Includes wireframing and UI design</div>
+          </div>
+          <div style="display: flex; align-items: center; gap: var(--space-4);">
+            <div style="font-weight: 600;">$1,200.00</div>
+            <button class="btn btn-primary text-sm" onclick="document.getElementById('product-modal').style.display='none'">Add</button>
+          </div>
+        </div>
+        <!-- Product Item -->
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-md);">
+          <div>
+            <div style="font-weight: 500;">Hosting Setup</div>
+            <div class="text-xs text-muted">Annual hosting configuration</div>
+          </div>
+          <div style="display: flex; align-items: center; gap: var(--space-4);">
+            <div style="font-weight: 600;">$150.00</div>
+            <button class="btn btn-primary text-sm" onclick="document.getElementById('product-modal').style.display='none'">Add</button>
+          </div>
+        </div>
+        <!-- Product Item -->
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-md);">
+          <div>
+            <div style="font-weight: 500;">SEO Optimization</div>
+            <div class="text-xs text-muted">Monthly SEO package</div>
+          </div>
+          <div style="display: flex; align-items: center; gap: var(--space-4);">
+            <div style="font-weight: 600;">$300.00</div>
+            <button class="btn btn-primary text-sm" onclick="document.getElementById('product-modal').style.display='none'">Add</button>
+          </div>
+        </div>
+      </div>
+      
+      <div class="mt-4 pt-4 text-center" style="border-top: 1px solid var(--color-border);">
+        <a href="products.html" class="text-primary" style="font-weight: 500; text-decoration: none;"><i class="ph ph-plus"></i> Create New Product in Catalog</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
